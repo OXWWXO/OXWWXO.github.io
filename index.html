@@ -103,18 +103,26 @@
       color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
     }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+  .demo{color:var(--accent);font-size:13px;text-decoration:none;font-weight:600}.demo:hover{text-decoration:underline}
+    .focus{display:flex;gap:20px;flex-wrap:wrap;padding:18px 0;margin-top:22px;border-block:1px solid var(--border)}
+    .focus a{flex:1 1 210px;color:var(--ink);text-decoration:none}.focus b{color:var(--accent);display:block;font-size:22px;font-variant-numeric:tabular-nums}
+    </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <span class="eyebrow">OXWWXO · Open Source Portfolio</span>
-      <h1>开源实验室与工具导航</h1>
-      <p class="lead">构建零依赖、可复现、可离线运行的交互式学习实验室、AI / LLM 评测工具与网络诊断指南。全部项目采用 MIT 协议开源。</p>
+      <h1>把一道题拆开，把一次评测看清</h1>
+      <p class="lead">从考研真题到模型评测，六个项目都附有 15 秒操作演示。学习实验可以直接打开，性能测试可以在本地复现。</p>
       <div class="head-links">
         <a class="btn primary" href="https://github.com/OXWWXO">访问 GitHub 主页 ↗</a>
         <a class="btn" href="#projects">浏览 9 个项目</a>
       </div>
+    <nav class="focus" aria-label="精选入口">
+        <a href="/cs408-rag/"><b>300 题</b>查看检索排名变化 ↗</a>
+        <a href="/cs408-lab/#exam/2017/1"><b>470 道真题</b>从一道循环复杂度题开始 ↗</a>
+        <a href="/math-lab/"><b>120 个专题</b>进入数学实验室 ↗</a>
+      </nav>
     </header>
 
     <main id="projects">
@@ -128,7 +136,7 @@
       <section class="grid" id="grid">
         <article class="card" data-cat="lab">
           <div class="card-top"><span class="cat">考研实验室</span><span class="stack">HTML / JS · PWA</span></div>
-          <h2>CS408 Lab</h2>
+          <h2>CS408 Lab</h2><a class="demo" href="https://github.com/OXWWXO/cs408-lab/blob/main/docs/demo.gif">▷ 15 秒演示 · 从真题跳进一次逐步推演</a>
           <p>考研 408 四科 24 章、33 个交互实验、154 个案例及 2017–2026 年 470 道真题分步解析。支持在线安装与单文件离线学。</p>
           <div class="tags"><span class="tag">流水线</span><span class="tag">OS</span><span class="tag">计网</span><span class="tag">数据结构</span></div>
           <div class="actions"><a href="https://oxwwxo.github.io/cs408-lab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/cs408-lab">源码</a><a class="repo" href="https://github.com/OXWWXO/cs408-lab/releases">离线版</a></div>
@@ -136,7 +144,7 @@
 
         <article class="card" data-cat="lab">
           <div class="card-top"><span class="cat">考研实验室</span><span class="stack">HTML / JS · PWA</span></div>
-          <h2>Math Lab</h2>
+          <h2>Math Lab</h2><a class="demo" href="https://github.com/OXWWXO/math-lab/blob/main/docs/demo.gif">▷ 15 秒演示 · 拖动图形后，用随堂题检验理解</a>
           <p>考研数学高数、线代、概率统计共 22 章、120 个交互专题，支持按数一/数二/数三筛选及 120 道十年真题精讲。</p>
           <div class="tags"><span class="tag">高数</span><span class="tag">线代</span><span class="tag">概率统计</span><span class="tag">MathML</span></div>
           <div class="actions"><a href="https://oxwwxo.github.io/math-lab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/math-lab">源码</a><a class="repo" href="https://github.com/OXWWXO/math-lab/releases">离线版</a></div>
@@ -144,7 +152,7 @@
 
         <article class="card" data-cat="lab">
           <div class="card-top"><span class="cat">考研实验室</span><span class="stack">ES Modules · PWA</span></div>
-          <h2>NetLab</h2>
+          <h2>NetLab</h2><a class="demo" href="https://github.com/OXWWXO/NetLab/blob/main/docs/demo.gif">▷ 15 秒演示 · 断开一条链路，观察路由怎样恢复</a>
           <p>可逐步回放的计算机网络教学实验室：拖动拓扑、切断链路，直观演示 RIP、OSPF、TCP、数据包转发、CIDR 与最长前缀匹配。</p>
           <div class="tags"><span class="tag">RIP / OSPF</span><span class="tag">TCP</span><span class="tag">CIDR</span><span class="tag">LPM</span></div>
           <div class="actions"><a href="https://oxwwxo.github.io/NetLab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/NetLab">源码</a></div>
@@ -152,24 +160,24 @@
 
         <article class="card" data-cat="ai">
           <div class="card-top"><span class="cat">AI / LLM 评测</span><span class="stack">Python · Zero Key</span></div>
-          <h2>CS408 RAG</h2>
-          <p>可评测的 408 真题 RAG + Tool Calling 助教：BM25 / 向量 / RRF / 重排与 100 题离线消融评测，内置确定性算法验算工具。</p>
+          <h2>CS408 RAG</h2><a class="demo" href="https://github.com/OXWWXO/cs408-rag/blob/main/docs/demo.gif">▷ 15 秒演示 · 追踪一道题如何从召回走到答案</a>
+          <p>可评测的 408 真题 RAG + Tool Calling 助教：BM25 / 向量 / RRF / 重排与 100 题开发集、200 题独立目标集，内置确定性算法验算工具。</p>
           <div class="tags"><span class="tag">RAG</span><span class="tag">BM25</span><span class="tag">RRF</span><span class="tag">Tool Calling</span></div>
           <div class="actions"><a href="https://oxwwxo.github.io/cs408-rag/">消融报告 ↗</a><a class="repo" href="https://github.com/OXWWXO/cs408-rag">源码</a></div>
         </article>
 
         <article class="card" data-cat="ai">
           <div class="card-top"><span class="cat">AI / LLM 评测</span><span class="stack">Python · Docker</span></div>
-          <h2>LLM Bench</h2>
-          <p>真实流式 LLM API 性能评测平台：对比首字延迟（TTFT）、输出速度、总耗时 P95、成功率与并发调度，附离线可视化报告。</p>
+          <h2>LLM Bench</h2><a class="demo" href="https://github.com/OXWWXO/llm-bench/blob/main/docs/demo.gif">▷ 15 秒演示 · 看清重试让用户多等了多久</a>
+          <p>真实流式 LLM API 性能评测平台：对比首字延迟（TTFT）、输出速度、重试前后成功率、端到端 P99 与并发曲线，附离线可视化报告。</p>
           <div class="tags"><span class="tag">TTFT</span><span class="tag">Streaming</span><span class="tag">P95</span><span class="tag">Compose</span></div>
           <div class="actions"><a href="https://github.com/OXWWXO/llm-bench">查看仓库 ↗</a></div>
         </article>
 
         <article class="card" data-cat="ai">
           <div class="card-top"><span class="cat">AI / LLM 评测</span><span class="stack">JS Local · PWA</span></div>
-          <h2>ArtBench</h2>
-          <p>浏览器本地 AI 生图人工盲评工作台：手动导入、匿名打分、细节对照检视，导出 HTML / CSV / JSON 证据报告。</p>
+          <h2>ArtBench</h2><a class="demo" href="https://github.com/OXWWXO/ArtBench/blob/main/docs/demo.gif">▷ 15 秒演示 · 比较两张图，检验不同评委是否一致</a>
+          <p>浏览器本地 AI 生图人工盲评工作台：匿名两两投票、多人评分汇总、名次区间，导出 HTML / CSV / JSON 证据报告。</p>
           <div class="tags"><span class="tag">盲评</span><span class="tag">本地存储</span><span class="tag">零 API</span></div>
           <div class="actions"><a href="https://oxwwxo.github.io/ArtBench/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/ArtBench">源码</a></div>
         </article>
@@ -201,7 +209,7 @@
     </main>
 
     <footer>
-      <span>© 2026 OXWWXO · MIT License</span>
+      <span>© 2027 OXWWXO · MIT License</span>
       <span><a href="https://github.com/OXWWXO/OXWWXO.github.io">本站源码</a> · <a href="https://github.com/OXWWXO">GitHub Profile</a></span>
     </footer>
   </div>

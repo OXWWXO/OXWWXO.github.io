@@ -102,10 +102,16 @@
       display: block; width: 100%; aspect-ratio: 1280 / 360;
       overflow: hidden; border-bottom: 1px solid var(--border); background: #0f1c2e;
     }
-    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cover.vpn { background: linear-gradient(135deg, #102a43 0%, #0f766e 100%); }
-    .cover.isp { background: #f2f5f7; }
-    .cover.isp img { object-fit: contain; background: #f2f5f7; }
+    .cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .cover.math { background: #f7f5ec; }
+    .cover.cs408 { background: #121517; }
+    .cover.netlab { background: #0b1321; }
+    .cover.rag { background: #f3f7f7; }
+    .cover.llm { background: #0f1c2e; }
+    .cover.art { background: #f7f6fc; }
+    .cover.scope { background: #103e41; }
+    .cover.vpn { background: #102d75; }
+    .cover.isp { background: linear-gradient(135deg, #071724 0%, #0d2935 100%); }
     .card-body { display: flex; flex-direction: column; padding: 18px 20px 20px; flex: 1; }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .cat { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
@@ -161,7 +167,7 @@
 
       <section class="grid" id="grid">
         <article class="card" data-cat="lab">
-          <a class="cover" href="https://oxwwxo.github.io/math-lab/"><img src="https://raw.githubusercontent.com/OXWWXO/math-lab/main/docs/readme/cover.png" alt="01 Math Lab" loading="lazy"></a>
+          <a class="cover math" href="https://oxwwxo.github.io/math-lab/"><img src="https://raw.githubusercontent.com/OXWWXO/math-lab/main/docs/readme/cover.png" alt="01 Math Lab" loading="lazy"></a>
           <div class="card-body">
             <div class="card-top"><span class="cat">01 · 考研实验室</span><span class="stack">HTML / JS · PWA</span></div>
             <h2>Math Lab</h2>
@@ -173,7 +179,7 @@
         </article>
 
         <article class="card" data-cat="lab">
-          <a class="cover" href="https://oxwwxo.github.io/cs408-lab/"><img src="https://raw.githubusercontent.com/OXWWXO/cs408-lab/main/docs/readme/cover.png" alt="02 CS408 Lab" loading="lazy"></a>
+          <a class="cover cs408" href="https://oxwwxo.github.io/cs408-lab/"><img src="https://raw.githubusercontent.com/OXWWXO/cs408-lab/main/docs/readme/cover.png" alt="02 CS408 Lab" loading="lazy"></a>
           <div class="card-body">
             <div class="card-top"><span class="cat">02 · 考研实验室</span><span class="stack">HTML / JS · PWA</span></div>
             <h2>CS408 Lab</h2>
@@ -185,7 +191,7 @@
         </article>
 
         <article class="card" data-cat="lab">
-          <a class="cover" href="https://oxwwxo.github.io/NetLab/"><img src="https://raw.githubusercontent.com/OXWWXO/NetLab/main/docs/cover.svg" alt="03 NetLab" loading="lazy"></a>
+          <a class="cover netlab" href="https://oxwwxo.github.io/NetLab/"><img src="https://raw.githubusercontent.com/OXWWXO/NetLab/main/docs/cover.svg" alt="03 NetLab" loading="lazy"></a>
           <div class="card-body">
             <div class="card-top"><span class="cat">03 · 考研实验室</span><span class="stack">ES Modules · PWA</span></div>
             <h2>NetLab</h2>
@@ -197,7 +203,7 @@
         </article>
 
         <article class="card" data-cat="ai">
-          <a class="cover" href="https://oxwwxo.github.io/cs408-rag/"><img src="https://raw.githubusercontent.com/OXWWXO/cs408-rag/main/docs/cover.svg" alt="04 CS408 RAG" loading="lazy"></a>
+          <a class="cover rag" href="https://oxwwxo.github.io/cs408-rag/"><img src="https://raw.githubusercontent.com/OXWWXO/cs408-rag/main/docs/cover.svg" alt="04 CS408 RAG" loading="lazy"></a>
           <div class="card-body">
             <div class="card-top"><span class="cat">04 · AI / LLM 评测</span><span class="stack">Python · Zero Key</span></div>
             <h2>CS408 RAG</h2>
@@ -209,7 +215,7 @@
         </article>
 
         <article class="card" data-cat="ai">
-          <a class="cover" href="/llm-bench-demo/"><img src="https://raw.githubusercontent.com/OXWWXO/llm-bench/main/docs/cover.svg" alt="05 LLM Bench" loading="lazy"></a>
+          <a class="cover llm" href="/llm-bench-demo/"><img src="https://raw.githubusercontent.com/OXWWXO/llm-bench/main/docs/cover.svg" alt="05 LLM Bench" loading="lazy"></a>
           <div class="card-body">
             <div class="card-top"><span class="cat">05 · AI / LLM 评测</span><span class="stack">Python · Docker</span></div>
             <h2>LLM Bench</h2>
@@ -221,7 +227,7 @@
         </article>
 
         <article class="card" data-cat="ai">
-          <a class="cover" href="https://oxwwxo.github.io/ArtBench/"><img src="https://raw.githubusercontent.com/OXWWXO/ArtBench/main/docs/cover.svg" alt="06 ArtBench" loading="lazy"></a>
+          <a class="cover art" href="https://oxwwxo.github.io/ArtBench/"><img src="https://raw.githubusercontent.com/OXWWXO/ArtBench/main/docs/cover.svg" alt="06 ArtBench" loading="lazy"></a>
           <div class="card-body">
             <div class="card-top"><span class="cat">06 · AI / LLM 评测</span><span class="stack">JS Local · PWA</span></div>
             <h2>ArtBench</h2>
@@ -233,7 +239,7 @@
         </article>
 
         <article class="card" data-cat="net">
-          <a class="cover" href="https://oxwwxo.github.io/netscope/"><img src="https://raw.githubusercontent.com/OXWWXO/netscope/main/docs/cover.svg" alt="07 NetScope" loading="lazy"></a>
+          <a class="cover scope" href="https://oxwwxo.github.io/netscope/"><img src="https://raw.githubusercontent.com/OXWWXO/netscope/main/docs/cover.svg" alt="07 NetScope" loading="lazy"></a>
           <div class="card-body">
             <div class="card-top"><span class="cat">07 · 网络工具与指南</span><span class="stack">Python · Windows</span></div>
             <h2>NetScope</h2>

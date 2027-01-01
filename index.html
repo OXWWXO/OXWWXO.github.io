@@ -9,30 +9,30 @@
   <meta property="og:title" content="OXWWXO · 开源实验室与工具导航">
   <meta property="og:description" content="零依赖、可复现、可离线运行的交互式学习实验室、AI 评测工具与网络诊断指南。">
   <meta property="og:url" content="https://oxwwxo.github.io/">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <title>OXWWXO · 开源实验室与工具导航</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230f766e'/%3E%3Cpath d='M11 28L20 11l9 17M14.5 22h11' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #f6f8fa;
+      --bg: #f4f6f8;
       --surface: #ffffff;
       --border: #d8dee6;
       --ink: #17212b;
       --muted: #526273;
       --accent: #0f766e;
       --accent-soft: #e6f4f2;
-      --shadow: 0 1px 2px rgba(23, 33, 43, .05), 0 8px 24px rgba(23, 33, 43, .05);
+      --shadow: 0 1px 2px rgba(23, 33, 43, .05), 0 10px 26px rgba(23, 33, 43, .06);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0d1117;
-        --surface: #151b23;
-        --border: #2a3340;
+        --bg: #0c1117;
+        --surface: #141b24;
+        --border: #263140;
         --ink: #e8eef5;
         --muted: #98a6b5;
         --accent: #38bdf8;
         --accent-soft: #132533;
-        --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 10px 28px rgba(0, 0, 0, .28);
+        --shadow: 0 2px 6px rgba(0, 0, 0, .28), 0 12px 28px rgba(0, 0, 0, .3);
       }
     }
     * { box-sizing: border-box; }
@@ -42,83 +42,109 @@
       background: var(--bg);
       color: var(--ink);
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px 64px; }
-    header { margin-bottom: 32px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 20px 68px; }
+    header { margin-bottom: 30px; }
     .eyebrow {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .04em;
+      font: 700 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .08em;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
-    h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 38px); line-height: 1.2; letter-spacing: -.02em; }
-    .lead { margin: 0; color: var(--muted); font-size: 16px; max-width: 680px; }
+    h1 { margin: 0 0 10px; font-size: clamp(30px, 4.2vw, 42px); line-height: 1.18; letter-spacing: -.025em; }
+    .lead { margin: 0; color: var(--muted); font-size: 16px; max-width: 720px; }
     .head-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .btn {
       display: inline-flex; align-items: center; gap: 6px;
       text-decoration: none; font-size: 14px; font-weight: 600;
-      padding: 8px 14px; border-radius: 8px;
+      padding: 9px 16px; border-radius: 9px;
       border: 1px solid var(--border); color: var(--ink); background: var(--surface);
       transition: border-color .15s ease, transform .15s ease;
     }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 20px; }
+    .focus {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-top: 24px;
+    }
+    .focus a {
+      text-decoration: none; color: var(--ink); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+      box-shadow: var(--shadow); font-size: 14px; transition: border-color .15s ease, transform .15s ease;
+    }
+    .focus a:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .focus b { display: block; color: var(--accent); font-size: 18px; margin-bottom: 2px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 22px; }
     .chip {
       appearance: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
-      padding: 6px 14px; border-radius: 999px;
+      padding: 7px 15px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
     }
     .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
     }
     .card {
       display: flex; flex-direction: column;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; box-shadow: var(--shadow);
-      transition: border-color .15s ease, transform .15s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: border-color .18s ease, transform .18s ease;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
     .card[hidden] { display: none; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .cover {
+      display: block; width: 100%; aspect-ratio: 1280 / 360;
+      overflow: hidden; border-bottom: 1px solid var(--border); background: #0f1c2e;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover.vpn { background: linear-gradient(135deg, #102a43 0%, #0f766e 100%); }
+    .cover.isp { background: #f2f5f7; }
+    .cover.isp img { object-fit: contain; background: #f2f5f7; }
+    .card-body { display: flex; flex-direction: column; padding: 18px 20px 20px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .cat { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
     .stack { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-    .card h2 { margin: 0 0 8px; font-size: 18px; }
-    .card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; flex: 1; }
+    .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
+    .demo {
+      display: inline-block; margin-bottom: 8px; font-size: 12.5px; font-weight: 600;
+      color: var(--accent); text-decoration: none;
+    }
+    .demo:hover { text-decoration: underline; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; }
-    .actions { display: flex; gap: 10px; align-items: center; }
+    .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .actions a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--accent); }
     .actions a.repo { color: var(--muted); font-weight: 500; }
     .actions a:hover { text-decoration: underline; }
     footer {
-      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+      margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
     }
     footer a { color: var(--accent); text-decoration: none; }
-  .demo{color:var(--accent);font-size:13px;text-decoration:none;font-weight:600}.demo:hover{text-decoration:underline}
-    .focus{display:flex;gap:20px;flex-wrap:wrap;padding:18px 0;margin-top:22px;border-block:1px solid var(--border)}
-    .focus a{flex:1 1 210px;color:var(--ink);text-decoration:none}.focus b{color:var(--accent);display:block;font-size:22px;font-variant-numeric:tabular-nums}
-    </style>
+    @media (max-width: 520px) {
+      .wrap { padding: 30px 14px 48px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <span class="eyebrow">OXWWXO · Open Source Portfolio</span>
-      <h1>把一道题拆开，把一次评测看清</h1>
+      <span class="eyebrow">OXWWXO · OPEN SOURCE PORTFOLIO</span>
+      <h1>开源实验室与工具导航</h1>
       <p class="lead">从考研真题到模型评测，六个项目都附有 15 秒操作演示。学习实验可以直接打开，性能测试可以在本地复现。</p>
       <div class="head-links">
         <a class="btn primary" href="https://github.com/OXWWXO">访问 GitHub 主页 ↗</a>
         <a class="btn" href="#projects">浏览 9 个项目</a>
       </div>
-    <nav class="focus" aria-label="精选入口">
+      <nav class="focus" aria-label="精选入口">
         <a href="/cs408-rag/"><b>300 题</b>查看检索排名变化 ↗</a>
         <a href="/cs408-lab/#exam/2017/1"><b>470 道真题</b>从一道循环复杂度题开始 ↗</a>
         <a href="/math-lab/"><b>120 个专题</b>进入数学实验室 ↗</a>
@@ -135,75 +161,108 @@
 
       <section class="grid" id="grid">
         <article class="card" data-cat="lab">
-          <div class="card-top"><span class="cat">考研实验室</span><span class="stack">HTML / JS · PWA</span></div>
-          <h2>CS408 Lab</h2><a class="demo" href="https://github.com/OXWWXO/cs408-lab/blob/main/docs/demo.gif">▷ 15 秒演示 · 从真题跳进一次逐步推演</a>
-          <p>考研 408 四科 24 章、33 个交互实验、154 个案例及 2017–2026 年 470 道真题分步解析。支持在线安装与单文件离线学。</p>
-          <div class="tags"><span class="tag">流水线</span><span class="tag">OS</span><span class="tag">计网</span><span class="tag">数据结构</span></div>
-          <div class="actions"><a href="https://oxwwxo.github.io/cs408-lab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/cs408-lab">源码</a><a class="repo" href="https://github.com/OXWWXO/cs408-lab/releases">离线版</a></div>
+          <a class="cover" href="https://oxwwxo.github.io/math-lab/"><img src="https://raw.githubusercontent.com/OXWWXO/math-lab/main/docs/readme/cover.png" alt="01 Math Lab" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">01 · 考研实验室</span><span class="stack">HTML / JS · PWA</span></div>
+            <h2>Math Lab</h2>
+            <a class="demo" href="https://github.com/OXWWXO/math-lab/blob/main/docs/demo.gif">▷ 15 秒演示 · 拖动图形后，用随堂题检验理解</a>
+            <p>考研数学高数、线代、概率统计共 22 章、120 个交互专题，支持按数一/数二/数三筛选及 120 道十年真题精讲。</p>
+            <div class="tags"><span class="tag">高数</span><span class="tag">线代</span><span class="tag">概率统计</span><span class="tag">MathML</span></div>
+            <div class="actions"><a href="https://oxwwxo.github.io/math-lab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/math-lab">源码</a><a class="repo" href="https://github.com/OXWWXO/math-lab/releases/tag/v1.0.0">离线版</a></div>
+          </div>
         </article>
 
         <article class="card" data-cat="lab">
-          <div class="card-top"><span class="cat">考研实验室</span><span class="stack">HTML / JS · PWA</span></div>
-          <h2>Math Lab</h2><a class="demo" href="https://github.com/OXWWXO/math-lab/blob/main/docs/demo.gif">▷ 15 秒演示 · 拖动图形后，用随堂题检验理解</a>
-          <p>考研数学高数、线代、概率统计共 22 章、120 个交互专题，支持按数一/数二/数三筛选及 120 道十年真题精讲。</p>
-          <div class="tags"><span class="tag">高数</span><span class="tag">线代</span><span class="tag">概率统计</span><span class="tag">MathML</span></div>
-          <div class="actions"><a href="https://oxwwxo.github.io/math-lab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/math-lab">源码</a><a class="repo" href="https://github.com/OXWWXO/math-lab/releases">离线版</a></div>
+          <a class="cover" href="https://oxwwxo.github.io/cs408-lab/"><img src="https://raw.githubusercontent.com/OXWWXO/cs408-lab/main/docs/readme/cover.png" alt="02 CS408 Lab" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">02 · 考研实验室</span><span class="stack">HTML / JS · PWA</span></div>
+            <h2>CS408 Lab</h2>
+            <a class="demo" href="https://github.com/OXWWXO/cs408-lab/blob/main/docs/demo.gif">▷ 15 秒演示 · 从真题跳进一次逐步推演</a>
+            <p>考研 408 四科 24 章、33 个交互实验、154 个案例及 2017–2026 年 470 道真题分步解析。支持在线安装与单文件离线学。</p>
+            <div class="tags"><span class="tag">流水线</span><span class="tag">OS</span><span class="tag">计网</span><span class="tag">数据结构</span></div>
+            <div class="actions"><a href="https://oxwwxo.github.io/cs408-lab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/cs408-lab">源码</a><a class="repo" href="https://github.com/OXWWXO/cs408-lab/releases/tag/v1.0.0">离线版</a></div>
+          </div>
         </article>
 
         <article class="card" data-cat="lab">
-          <div class="card-top"><span class="cat">考研实验室</span><span class="stack">ES Modules · PWA</span></div>
-          <h2>NetLab</h2><a class="demo" href="https://github.com/OXWWXO/NetLab/blob/main/docs/demo.gif">▷ 15 秒演示 · 断开一条链路，观察路由怎样恢复</a>
-          <p>可逐步回放的计算机网络教学实验室：拖动拓扑、切断链路，直观演示 RIP、OSPF、TCP、数据包转发、CIDR 与最长前缀匹配。</p>
-          <div class="tags"><span class="tag">RIP / OSPF</span><span class="tag">TCP</span><span class="tag">CIDR</span><span class="tag">LPM</span></div>
-          <div class="actions"><a href="https://oxwwxo.github.io/NetLab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/NetLab">源码</a></div>
+          <a class="cover" href="https://oxwwxo.github.io/NetLab/"><img src="https://raw.githubusercontent.com/OXWWXO/NetLab/main/docs/cover.svg" alt="03 NetLab" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">03 · 考研实验室</span><span class="stack">ES Modules · PWA</span></div>
+            <h2>NetLab</h2>
+            <a class="demo" href="https://github.com/OXWWXO/NetLab/blob/main/docs/demo.gif">▷ 15 秒演示 · 断开一条链路，观察路由怎样恢复</a>
+            <p>可逐步回放的计算机网络教学实验室：拖动拓扑、切断链路，直观演示 RIP、OSPF、TCP、数据包转发、CIDR 与最长前缀匹配。</p>
+            <div class="tags"><span class="tag">RIP / OSPF</span><span class="tag">TCP</span><span class="tag">CIDR</span><span class="tag">LPM</span></div>
+            <div class="actions"><a href="https://oxwwxo.github.io/NetLab/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/NetLab">源码</a></div>
+          </div>
         </article>
 
         <article class="card" data-cat="ai">
-          <div class="card-top"><span class="cat">AI / LLM 评测</span><span class="stack">Python · Zero Key</span></div>
-          <h2>CS408 RAG</h2><a class="demo" href="https://github.com/OXWWXO/cs408-rag/blob/main/docs/demo.gif">▷ 15 秒演示 · 追踪一道题如何从召回走到答案</a>
-          <p>可评测的 408 真题 RAG + Tool Calling 助教：BM25 / 向量 / RRF / 重排与 100 题开发集、200 题独立目标集，内置确定性算法验算工具。</p>
-          <div class="tags"><span class="tag">RAG</span><span class="tag">BM25</span><span class="tag">RRF</span><span class="tag">Tool Calling</span></div>
-          <div class="actions"><a href="https://oxwwxo.github.io/cs408-rag/">消融报告 ↗</a><a class="repo" href="https://github.com/OXWWXO/cs408-rag">源码</a></div>
+          <a class="cover" href="https://oxwwxo.github.io/cs408-rag/"><img src="https://raw.githubusercontent.com/OXWWXO/cs408-rag/main/docs/cover.svg" alt="04 CS408 RAG" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">04 · AI / LLM 评测</span><span class="stack">Python · Zero Key</span></div>
+            <h2>CS408 RAG</h2>
+            <a class="demo" href="https://github.com/OXWWXO/cs408-rag/blob/main/docs/demo.gif">▷ 15 秒演示 · 追踪一道题如何从召回走到答案</a>
+            <p>可评测的 408 真题 RAG + Tool Calling 助教：BM25 / 向量 / RRF / 重排与 100 题开发集、200 题独立目标集，内置确定性算法验算工具。</p>
+            <div class="tags"><span class="tag">RAG</span><span class="tag">BM25</span><span class="tag">RRF</span><span class="tag">Tool Calling</span></div>
+            <div class="actions"><a href="https://oxwwxo.github.io/cs408-rag/">消融报告 ↗</a><a class="repo" href="https://github.com/OXWWXO/cs408-rag">源码</a></div>
+          </div>
         </article>
 
         <article class="card" data-cat="ai">
-          <div class="card-top"><span class="cat">AI / LLM 评测</span><span class="stack">Python · Docker</span></div>
-          <h2>LLM Bench</h2><a class="demo" href="https://github.com/OXWWXO/llm-bench/blob/main/docs/demo.gif">▷ 15 秒演示 · 看清重试让用户多等了多久</a>
-          <p>真实流式 LLM API 性能评测平台：对比首字延迟（TTFT）、输出速度、重试前后成功率、端到端 P99 与并发曲线，附离线可视化报告。</p>
-          <div class="tags"><span class="tag">TTFT</span><span class="tag">Streaming</span><span class="tag">P95</span><span class="tag">Compose</span></div>
-          <div class="actions"><a href="/llm-bench-demo/">模拟报告 ↗</a><a class="repo" href="https://github.com/OXWWXO/llm-bench">源码</a></div>
+          <a class="cover" href="/llm-bench-demo/"><img src="https://raw.githubusercontent.com/OXWWXO/llm-bench/main/docs/cover.svg" alt="05 LLM Bench" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">05 · AI / LLM 评测</span><span class="stack">Python · Docker</span></div>
+            <h2>LLM Bench</h2>
+            <a class="demo" href="https://github.com/OXWWXO/llm-bench/blob/main/docs/demo.gif">▷ 15 秒演示 · 看清重试让用户多等了多久</a>
+            <p>真实流式 LLM API 性能评测平台：对比首字延迟（TTFT）、输出速度、重试前后成功率、端到端 P99 与并发曲线，附离线可视化报告。</p>
+            <div class="tags"><span class="tag">TTFT</span><span class="tag">Streaming</span><span class="tag">P95</span><span class="tag">Compose</span></div>
+            <div class="actions"><a href="/llm-bench-demo/">模拟报告 ↗</a><a class="repo" href="https://github.com/OXWWXO/llm-bench">源码</a></div>
+          </div>
         </article>
 
         <article class="card" data-cat="ai">
-          <div class="card-top"><span class="cat">AI / LLM 评测</span><span class="stack">JS Local · PWA</span></div>
-          <h2>ArtBench</h2><a class="demo" href="https://github.com/OXWWXO/ArtBench/blob/main/docs/demo.gif">▷ 15 秒演示 · 比较两张图，检验不同评委是否一致</a>
-          <p>浏览器本地 AI 生图人工盲评工作台：匿名两两投票、多人评分汇总、名次区间，导出 HTML / CSV / JSON 证据报告。</p>
-          <div class="tags"><span class="tag">盲评</span><span class="tag">本地存储</span><span class="tag">零 API</span></div>
-          <div class="actions"><a href="https://oxwwxo.github.io/ArtBench/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/ArtBench">源码</a></div>
+          <a class="cover" href="https://oxwwxo.github.io/ArtBench/"><img src="https://raw.githubusercontent.com/OXWWXO/ArtBench/main/docs/cover.svg" alt="06 ArtBench" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">06 · AI / LLM 评测</span><span class="stack">JS Local · PWA</span></div>
+            <h2>ArtBench</h2>
+            <a class="demo" href="https://github.com/OXWWXO/ArtBench/blob/main/docs/demo.gif">▷ 15 秒演示 · 比较两张图，检验不同评委是否一致</a>
+            <p>浏览器本地 AI 生图人工盲评工作台：匿名两两投票、多人评分汇总、名次区间，导出 HTML / CSV / JSON 证据报告。</p>
+            <div class="tags"><span class="tag">盲评</span><span class="tag">本地存储</span><span class="tag">零 API</span></div>
+            <div class="actions"><a href="https://oxwwxo.github.io/ArtBench/">在线打开 ↗</a><a class="repo" href="https://github.com/OXWWXO/ArtBench">源码</a></div>
+          </div>
         </article>
 
         <article class="card" data-cat="net">
-          <div class="card-top"><span class="cat">网络工具与指南</span><span class="stack">Python · Windows</span></div>
-          <h2>NetScope</h2>
-          <p>Windows 友好的网络诊断工具：将单次连接拆分为 DNS、TCP、TLS 与 HTTP 状态行四段测量，生成隐私友好的离线报告。</p>
-          <div class="tags"><span class="tag">DNS / TCP</span><span class="tag">TLS</span><span class="tag">HTTP</span></div>
-          <div class="actions"><a href="https://oxwwxo.github.io/netscope/">示例报告 ↗</a><a class="repo" href="https://github.com/OXWWXO/netscope">源码</a><a class="repo" href="https://github.com/OXWWXO/netscope/releases">下载</a></div>
+          <a class="cover" href="https://oxwwxo.github.io/netscope/"><img src="https://raw.githubusercontent.com/OXWWXO/netscope/main/docs/cover.svg" alt="07 NetScope" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">07 · 网络工具与指南</span><span class="stack">Python · Windows</span></div>
+            <h2>NetScope</h2>
+            <p>Windows 友好的网络诊断工具：将单次连接拆分为 DNS、TCP、TLS 与 HTTP 状态行四段测量，生成隐私友好的离线报告。</p>
+            <div class="tags"><span class="tag">DNS / TCP</span><span class="tag">TLS</span><span class="tag">HTTP</span></div>
+            <div class="actions"><a href="https://oxwwxo.github.io/netscope/">示例报告 ↗</a><a class="repo" href="https://github.com/OXWWXO/netscope">源码</a><a class="repo" href="https://github.com/OXWWXO/netscope/releases/tag/v0.1.0">下载</a></div>
+          </div>
         </article>
 
         <article class="card" data-cat="net">
-          <div class="card-top"><span class="cat">网络工具与指南</span><span class="stack">Docs · Pages</span></div>
-          <h2>VPN-suggestions</h2>
-          <p>按预算与用途比较 16 家服务：AI 专用、日常主力、低价备用与住宅 IP，附付款周期对照、测试来源与新手配置教程。</p>
-          <div class="tags"><span class="tag">选购指南</span><span class="tag">Clash</span><span class="tag">Sing-box</span></div>
-          <div class="actions"><a href="https://oxwwxo.github.io/VPN-suggestions/">在线指南 ↗</a><a class="repo" href="https://github.com/OXWWXO/VPN-suggestions">源码</a></div>
+          <a class="cover vpn" href="https://oxwwxo.github.io/VPN-suggestions/"><img src="https://raw.githubusercontent.com/OXWWXO/VPN-suggestions/main/assets/sky/cover.webp" alt="VPN-suggestions" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">网络工具与指南</span><span class="stack">Docs · Pages</span></div>
+            <h2>VPN-suggestions</h2>
+            <p>按预算与用途比较 16 家服务：AI 专用、日常主力、低价备用与住宅 IP，附付款周期对照、测试来源与新手配置教程。</p>
+            <div class="tags"><span class="tag">选购指南</span><span class="tag">Clash</span><span class="tag">Sing-box</span></div>
+            <div class="actions"><a href="https://oxwwxo.github.io/VPN-suggestions/">在线指南 ↗</a><a class="repo" href="https://github.com/OXWWXO/VPN-suggestions">源码</a></div>
+          </div>
         </article>
 
         <article class="card" data-cat="net">
-          <div class="card-top"><span class="cat">网络工具与指南</span><span class="stack">Docs · Python</span></div>
-          <h2>static-isp-guide</h2>
-          <p>静态 ISP 选购与链式代理指南：对比六家厂商实付门槛、独享属性、FUP 与反馈，附 Mihomo 配置、出口验证与排障。</p>
-          <div class="tags"><span class="tag">静态住宅</span><span class="tag">Mihomo</span><span class="tag">SOCKS5</span></div>
-          <div class="actions"><a href="https://github.com/OXWWXO/static-isp-guide">查看文档 ↗</a></div>
+          <a class="cover isp" href="https://github.com/OXWWXO/static-isp-guide"><img src="https://raw.githubusercontent.com/OXWWXO/static-isp-guide/main/assets/isp-cover-light.svg" alt="static-isp-guide" loading="lazy"></a>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">网络工具与指南</span><span class="stack">Docs · Python</span></div>
+            <h2>static-isp-guide</h2>
+            <p>静态 ISP 选购与链式代理指南：对比六家厂商实付门槛、独享属性、FUP 与反馈，附 Mihomo 配置、出口验证与排障。</p>
+            <div class="tags"><span class="tag">静态住宅</span><span class="tag">Mihomo</span><span class="tag">SOCKS5</span></div>
+            <div class="actions"><a href="https://github.com/OXWWXO/static-isp-guide">查看文档 ↗</a></div>
+          </div>
         </article>
       </section>
     </main>
